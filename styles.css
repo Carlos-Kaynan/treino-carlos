@@ -19,7 +19,6 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  min-width: 320px;
 }
 
 button, input { font: inherit; }
@@ -151,9 +150,10 @@ button { cursor: pointer; }
 .today-button { padding: 0 11px; font-size: 10px; font-weight: 700; }
 .icon-button:hover, .today-button:hover { border-color: var(--green); color: var(--green-dark); }
 .week-range { margin: 9px 0 12px; color: #92988f; font-size: 10px; }
-.week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; }
+.week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; }
 .week-day {
   min-height: 87px;
+  min-width: 0;
   padding: 10px 8px 8px;
   border: 1px solid #e8eae4;
   border-radius: 9px;
@@ -348,6 +348,14 @@ button { cursor: pointer; }
   .history-legend { gap: 9px; font-size: 9px; }
   .history-month { min-width: 90px; font-size: 9px; }
   .guidance-section { gap: 10px; padding: 15px; }
+}
+
+@media (max-width: 360px) {
+  .welcome-row { flex-wrap: wrap; }
+  .streak-note { margin: 12px 0 0; }
+  .week-section .section-heading { flex-wrap: wrap; }
+  .history-heading { align-items: flex-start; flex-direction: column; }
+  .history-tools { align-items: flex-start; flex-direction: column; gap: 8px; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
