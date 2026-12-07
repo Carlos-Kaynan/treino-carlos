@@ -1,0 +1,19 @@
+{
+  "name": "Treino do Carlos",
+  "short_name": "Meu treino",
+  "description": "Seu treino semanal e histórico de presença.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f1",
+  "theme_color": "#f5f6f1",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

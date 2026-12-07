@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f1">
+    <meta name="description" content="Seu treino semanal, ilustrações dos exercícios e histórico de presença.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="manifest" href="manifest.webmanifest">
+    <title>Treino do Carlos</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="app-screen" class="app-screen">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Meu treino">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>meu treino<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="local-storage-note">Salvo neste aparelho</span>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-label"></p>
+            <h1>Seu progresso,<br><span>no seu ritmo.</span></h1>
+            <p class="welcome-copy">Um treino de cada vez já é um ótimo começo.</p>
+          </div>
+          <div class="streak-note"><span aria-hidden="true">✳</span><p>Não precisa compensar<br>um dia perdido.</p></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Resumo do seu progresso">
+          <article class="stat-card stat-green">
+            <span class="stat-icon" aria-hidden="true">✓</span>
+            <div><p>Treinos feitos</p><strong id="completed-count">0</strong></div>
+            <span class="stat-foot">registrados</span>
+          </article>
+          <article class="stat-card stat-sand">
+            <span class="stat-icon" aria-hidden="true">↗</span>
+            <div><p>Dias de caminhada</p><strong id="walk-count">0</strong></div>
+            <span class="stat-foot">registrados</span>
+          </article>
+          <article class="stat-card stat-rose">
+            <span class="stat-icon" aria-hidden="true">—</span>
+            <div><p>Faltas</p><strong id="missed-count">0</strong></div>
+            <span class="stat-foot">sem julgamentos</span>
+          </article>
+        </section>
+
+        <section class="week-section" aria-labelledby="week-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SUA ROTINA</p>
+              <h2 id="week-heading">Esta semana</h2>
+            </div>
+            <div class="week-controls">
+              <button id="previous-week" class="icon-button" type="button" aria-label="Semana anterior">←</button>
+              <button id="this-week" class="today-button" type="button">Hoje</button>
+              <button id="next-week" class="icon-button" type="button" aria-label="Próxima semana">→</button>
+            </div>
+          </div>
+          <div id="week-range" class="week-range"></div>
+          <div id="week-strip" class="week-strip" aria-label="Dias desta semana"></div>
+        </section>
+
+        <section id="selected-day-section" class="selected-day-section" aria-live="polite">
+          <div id="selected-day-content"></div>
+        </section>
+        <p id="storage-error" class="sync-error hidden" role="alert"></p>
+
+        <section class="history-section" aria-labelledby="history-heading">
+          <div class="section-heading history-heading">
+            <div>
+              <p class="eyebrow">SEU CAMINHO</p>
+              <h2 id="history-heading">Histórico recente</h2>
+            </div>
+            <div class="history-tools">
+              <div class="history-controls" aria-label="Navegar pelo histórico">
+                <button id="previous-month" class="icon-button" type="button" aria-label="Mês anterior">←</button>
+                <span id="history-month" class="history-month"></span>
+                <button id="next-month" class="icon-button" type="button" aria-label="Próximo mês">→</button>
+              </div>
+              <div class="history-legend" aria-label="Legenda">
+                <span><i class="legend-dot done-dot"></i>Feito</span>
+                <span><i class="legend-dot missed-dot"></i>Falta</span>
+              </div>
+            </div>
+          </div>
+          <div id="history-calendar" class="history-calendar"></div>
+        </section>
+
+        <section class="guidance-section" aria-labelledby="guidance-heading">
+          <div class="guidance-icon" aria-hidden="true">✳</div>
+          <div>
+            <p class="eyebrow">LEMBRETE IMPORTANTE</p>
+            <h2 id="guidance-heading">Comece leve. Faça com calma.</h2>
+            <p>Nas primeiras duas semanas, use cargas leves, faça 2 séries e descanse 60–90 segundos. Peça ao professor para ajustar os aparelhos e ensinar os movimentos. Pare se sentir dor aguda, tontura ou mal-estar.</p>
+          </div>
+        </section>
+        <footer class="page-footer">Feito para acompanhar você, um dia de cada vez. <span>✳</span></footer>
+      </main>
+    </div>
+    <script defer src="app.js"></script>
+  </body>
+</html>
