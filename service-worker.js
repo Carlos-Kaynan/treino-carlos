@@ -1,9 +1,9 @@
-const CACHE_NAME = 'treino-carlos-v2';
+const CACHE_NAME = 'treino-carlos-v3';
 const APP_FILES = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=2',
+  './app.js?v=4',
   './manifest.webmanifest',
   './app-icon.svg',
 ];

@@ -348,7 +348,7 @@ try {
 renderApp();
 
 if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-  navigator.serviceWorker.register('./service-worker.js?v=2').catch((error) => {
+  navigator.serviceWorker.register('./service-worker.js?v=3').catch((error) => {
     console.error('Não foi possível preparar o site para uso offline.', error);
   });
 }
