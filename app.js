@@ -5,6 +5,7 @@ const workouts = {
   1: {
     title: 'Superiores A',
     kind: 'musculacao',
+    focus: ['Peito', 'costas', 'ombros', 'bíceps', 'tríceps'],
     exercises: [
       ['Supino na máquina', '10–12 repetições', 'Empurre as alças para a frente e volte devagar; mantenha as costas apoiadas.', 'machine-press'],
       ['Puxada frontal na polia', '10–12 repetições', 'Puxe a barra à frente até a parte alta do peito; não balance o tronco.', 'lat-pulldown'],
@@ -17,6 +18,7 @@ const workouts = {
   2: {
     title: 'Inferiores A',
     kind: 'musculacao',
+    focus: ['Quadríceps', 'posterior das coxas', 'glúteos', 'panturrilhas'],
     exercises: [
       ['Leg press', '10–12 repetições', 'Empurre a plataforma sem travar os joelhos; desça só até onde o quadril fica apoiado.', 'leg-press'],
       ['Cadeira extensora', '10–12 repetições', 'Estenda os joelhos devagar e volte sem deixar o peso cair.', 'leg-extension'],
@@ -27,12 +29,14 @@ const workouts = {
   3: {
     title: 'Caminhada',
     kind: 'caminhada',
+    focus: ['Condicionamento cardiovascular', 'pernas'],
     duration: '10–20 minutos',
     description: 'Comece em terreno plano e em ritmo confortável — você deve conseguir conversar. Se estiver muito sedentário, comece com 10 minutos e aumente aos poucos.',
   },
   4: {
     title: 'Superiores B',
     kind: 'musculacao',
+    focus: ['Peito', 'costas', 'ombros', 'bíceps', 'tríceps'],
     exercises: [
       ['Supino inclinado na máquina', '10–12 repetições', 'Empurre as alças para a frente sem arquear as costas; peça ajuda para ajustar o banco.', 'incline-press'],
       ['Remada com apoio no peito ou máquina', '10–12 repetições', 'Puxe as alças para trás sem tirar o peito do apoio.', 'chest-supported-row'],
@@ -45,6 +49,7 @@ const workouts = {
   5: {
     title: 'Inferiores B',
     kind: 'musculacao',
+    focus: ['Quadríceps', 'posterior das coxas', 'glúteos', 'panturrilhas'],
     exercises: [
       ['Leg press', '10–12 repetições', 'Use carga leve; empurre sem travar os joelhos e mantenha o quadril apoiado.', 'leg-press'],
       ['Cadeira flexora', '10–12 repetições', 'Dobre os joelhos contra o apoio e volte devagar, sem soltar o peso.', 'leg-curl'],
@@ -342,7 +347,7 @@ function renderSelectedDay(today) {
         <g class="walk-leg-b"><path d="m41 48 10 9-1 8" stroke="#536d59" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
         <path d="M12 66h48" stroke="#c3cdbf" stroke-width="2" stroke-linecap="round"/>
       </svg></div>
-      <div class="walk-copy"><h3>Caminhada leve</h3><p class="walk-duration">${workout.duration}</p><p>${workout.description}</p></div>
+      <div class="walk-copy"><h3>Caminhada leve</h3><p class="workout-focus"><strong>Foco:</strong> ${workout.focus.join(', ')}</p><p class="walk-duration">${workout.duration}</p><p>${workout.description}</p></div>
     </div>`;
   } else {
     const exerciseCards = workout.exercises.map(([name, reps, cue, demo]) => `
@@ -352,15 +357,16 @@ function renderSelectedDay(today) {
           <h4 class="exercise-name">${name}</h4>
           <p class="exercise-prescription">2 séries × ${reps}</p>
           <p class="exercise-cue">${cue}</p>
+          <a class="image-search-button" href="https://www.bing.com/images/search?q=${encodeURIComponent(`${name} execução academia`)}" target="_blank" rel="noopener noreferrer" aria-label="Ver imagens de exemplo de ${name}">Ver imagens de exemplo ↗</a>
         </div>
       </article>`).join('');
-    body = `<div class="workout-note"><strong>Antes de começar:</strong> 5–8 min de bicicleta ou caminhada leve. Descanse 60–90 s entre as séries e escolha carga leve. As animações mostram posições simplificadas; peça ao professor para ajustar o aparelho e conferir sua postura.</div>
+    body = `<div class="workout-note"><strong>Antes de começar:</strong> 5–8 min de bicicleta ou caminhada leve. Descanse 60–90 s entre as séries e escolha carga leve. As animações são simplificadas; os botões abrem buscas externas por imagens/GIFs. Confira o aparelho e a postura com o professor.</div>
       <div class="exercise-grid">${exerciseCards}</div>`;
   }
 
   container.innerHTML = `<article class="workout-panel">
     <div class="workout-top">
-      <div><p class="eyebrow">${dateText}</p><h3>${workout.title}</h3><p class="workout-meta">${dayStatus}${workout.kind === 'musculacao' ? ' · 2 séries por exercício' : ` · ${workout.duration}`}</p></div>
+      <div><p class="eyebrow">${dateText}</p><h3>${workout.title}</h3><p class="workout-focus"><strong>Regiões trabalhadas:</strong> ${workout.focus.join(', ')}</p><p class="workout-meta">${dayStatus}${workout.kind === 'musculacao' ? ' · 2 séries por exercício' : ` · ${workout.duration}`}</p></div>
       ${actions}
     </div>
     ${body}
