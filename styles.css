@@ -82,6 +82,8 @@ button { cursor: pointer; }
 .topbar-right strong { color: var(--ink); }
 .local-storage-note { display: inline-flex; align-items: center; gap: 7px; color: #788078; font-size: 11px; }
 .local-storage-note::before { width: 7px; height: 7px; border-radius: 50%; background: var(--green); content: ''; }
+.page-switch-link { color: var(--green-dark); font-size: 11px; font-weight: 700; text-decoration: none; }
+.page-switch-link:hover { text-decoration: underline; }
 .page-content { width: min(930px, calc(100% - 40px)); margin: 0 auto; padding: 49px 0 24px; }
 .welcome-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
 .welcome-row .eyebrow { margin-bottom: 13px; }
