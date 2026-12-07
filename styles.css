@@ -213,25 +213,33 @@ button { cursor: pointer; }
 .exercise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
 .exercise-card {
   display: grid;
-  grid-template-columns: 102px 1fr;
-  min-height: 105px;
+  grid-template-columns: 170px 1fr;
+  min-height: 170px;
   overflow: hidden;
   border: 1px solid #eceee8;
   border-radius: 8px;
   background: #fff;
 }
-.demo-frame { position: relative; display: grid; place-items: center; overflow: hidden; background: #edf2eb; }
-.demo-frame::after { position: absolute; right: -17px; bottom: -27px; width: 72px; height: 72px; border-radius: 50%; background: #dfe8db; content: ''; }
-.exercise-demo { position: relative; z-index: 1; width: 88px; height: 75px; }
+.demo-frame { position: relative; display: grid; min-height: 168px; place-items: center; overflow: hidden; background: #edf2eb; }
+.demo-frame::after { position: absolute; right: -17px; bottom: -27px; width: 92px; height: 92px; border-radius: 50%; background: #dfe8db; content: ''; }
+.exercise-demo { position: relative; z-index: 1; width: min(100%, 240px); height: auto; overflow: visible; }
+.demo-ground, .demo-equipment { fill: none; stroke: #b4bdb0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .demo-person { fill: none; stroke: #536d59; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.demo-head { fill: #bd916f; }
-.demo-equipment { fill: none; stroke: #b4bdb0; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.demo-arrow { fill: none; stroke: #bd865b; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 3; animation: move-arrow 1.3s ease-in-out infinite alternate; }
-@keyframes move-arrow { to { stroke-dashoffset: 10; opacity: .48; } }
-.exercise-info { align-self: center; padding: 10px 11px; }
-.exercise-name { margin: 0; font-size: 11px; font-weight: 700; line-height: 1.35; }
-.exercise-prescription { margin: 5px 0 0; color: var(--green); font-size: 10px; font-weight: 700; }
-.exercise-cue { margin: 4px 0 0; color: #858b83; font-size: 9px; line-height: 1.45; }
+.demo-person circle { fill: #bd916f; stroke: #536d59; stroke-width: 3; }
+.demo-pose { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.demo-pose-start { stroke: #bd865b; animation: show-start 2.8s ease-in-out infinite; }
+.demo-pose-end { stroke: #536d59; animation: show-end 2.8s ease-in-out infinite; }
+.demo-arrow { fill: none; stroke: #bd865b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 5 5; animation: move-arrow 1.1s linear infinite; }
+.demo-label { fill: #788078; font: 700 9px 'Segoe UI', system-ui, sans-serif; letter-spacing: .8px; }
+.demo-label-start { animation: show-start 2.8s ease-in-out infinite; }
+.demo-label-end { fill: #536d59; text-anchor: end; animation: show-end 2.8s ease-in-out infinite; }
+@keyframes show-start { 0%, 42% { opacity: 1; } 52%, 92% { opacity: .08; } 100% { opacity: 1; } }
+@keyframes show-end { 0%, 42% { opacity: .08; } 52%, 92% { opacity: 1; } 100% { opacity: .08; } }
+@keyframes move-arrow { to { stroke-dashoffset: -20; } }
+.exercise-info { align-self: center; padding: 13px 15px; }
+.exercise-name { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.exercise-prescription { margin: 6px 0 0; color: var(--green); font-size: 11px; font-weight: 700; }
+.exercise-cue { margin: 6px 0 0; color: #727a70; font-size: 11px; line-height: 1.55; }
 .walk-panel, .rest-panel {
   display: flex;
   align-items: center;
@@ -340,8 +348,10 @@ button { cursor: pointer; }
   .workout-actions { width: 100%; }
   .action-button { flex: 1; padding: 0 7px; font-size: 9px; }
   .exercise-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
-  .exercise-card { grid-template-columns: 96px 1fr; min-height: 94px; }
-  .exercise-demo { width: 82px; height: 70px; }
+  .exercise-card { grid-template-columns: 1fr; }
+  .demo-frame { min-height: 180px; }
+  .exercise-demo { width: min(100%, 280px); }
+  .exercise-info { padding: 13px 14px 15px; }
   .history-calendar { gap: 3px; padding: 10px; }
   .calendar-day { font-size: 9px; }
   .history-tools { align-items: flex-end; flex-direction: column-reverse; gap: 8px; }
@@ -360,4 +370,6 @@ button { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .demo-pose-start { opacity: .45; }
+  .demo-pose-end { opacity: 1; }
 }

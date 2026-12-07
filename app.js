@@ -6,22 +6,22 @@ const workouts = {
     title: 'Superiores A',
     kind: 'musculacao',
     exercises: [
-      ['Supino na máquina', '10–12 repetições', 'Movimento controlado; trabalha peitoral, ombros e tríceps.', 'push'],
-      ['Puxada frontal na polia', '10–12 repetições', 'Puxe em direção à parte alta do peito, sem balançar o tronco.', 'pull'],
-      ['Remada sentada na máquina', '10–12 repetições', 'Mantenha o tronco estável e evite puxões.', 'pull'],
-      ['Elevação lateral com halteres leves', '10–12 repetições', 'Suba até uma altura confortável, sem impulso.', 'arms'],
-      ['Rosca bíceps', '10–12 repetições', 'Mantenha os cotovelos próximos ao corpo.', 'arms'],
-      ['Tríceps na polia', '10–12 repetições', 'Mantenha os cotovelos estáveis.', 'push'],
+      ['Supino na máquina', '10–12 repetições', 'Empurre as alças para a frente e volte devagar; mantenha as costas apoiadas.', 'machine-press'],
+      ['Puxada frontal na polia', '10–12 repetições', 'Puxe a barra à frente até a parte alta do peito; não balance o tronco.', 'lat-pulldown'],
+      ['Remada sentada na máquina', '10–12 repetições', 'Puxe as alças até perto do abdômen, mantendo o tronco estável.', 'seated-row'],
+      ['Elevação lateral com halteres leves', '10–12 repetições', 'Eleve os braços para os lados até uma altura confortável; não use impulso.', 'lateral-raise'],
+      ['Rosca bíceps', '10–12 repetições', 'Dobre os cotovelos sem afastá-los do corpo; desça os halteres devagar.', 'biceps-curl'],
+      ['Tríceps na polia', '10–12 repetições', 'Estenda os cotovelos para baixo sem mexer os braços junto ao tronco.', 'triceps-pushdown'],
     ],
   },
   2: {
     title: 'Inferiores A',
     kind: 'musculacao',
     exercises: [
-      ['Leg press', '10–12 repetições', 'Amplitude confortável; não tire o quadril do encosto.', 'legs'],
-      ['Cadeira extensora', '10–12 repetições', 'Use carga leve e faça o movimento controlado.', 'legs'],
-      ['Mesa flexora', '10–12 repetições', 'Ajuste o aparelho para alinhar os joelhos ao eixo.', 'legs'],
-      ['Panturrilha na máquina', '12–15 repetições', 'Suba e desça sem impulso.', 'legs'],
+      ['Leg press', '10–12 repetições', 'Empurre a plataforma sem travar os joelhos; desça só até onde o quadril fica apoiado.', 'leg-press'],
+      ['Cadeira extensora', '10–12 repetições', 'Estenda os joelhos devagar e volte sem deixar o peso cair.', 'leg-extension'],
+      ['Mesa flexora', '10–12 repetições', 'Dobre os joelhos para trazer o apoio em direção aos glúteos.', 'leg-curl'],
+      ['Panturrilha na máquina', '12–15 repetições', 'Suba nos dedos dos pés e desça até alongar, sem quicar.', 'calf-raise'],
     ],
   },
   3: {
@@ -34,22 +34,22 @@ const workouts = {
     title: 'Superiores B',
     kind: 'musculacao',
     exercises: [
-      ['Supino inclinado na máquina', '10–12 repetições', 'Ajuste banco e pegada com o professor.', 'push'],
-      ['Remada com apoio no peito ou máquina', '10–12 repetições', 'Evite compensar com o tronco.', 'pull'],
-      ['Puxada frontal com pegada confortável', '10–12 repetições', 'Não puxe atrás da nuca.', 'pull'],
-      ['Desenvolvimento na máquina', '10–12 repetições', 'Use carga leve e amplitude sem desconforto.', 'push'],
-      ['Rosca bíceps na máquina ou halteres', '10–12 repetições', 'Faça sem balançar o corpo.', 'arms'],
-      ['Tríceps na polia', '10–12 repetições', 'Faça o movimento lento e controlado.', 'push'],
+      ['Supino inclinado na máquina', '10–12 repetições', 'Empurre as alças para a frente sem arquear as costas; peça ajuda para ajustar o banco.', 'incline-press'],
+      ['Remada com apoio no peito ou máquina', '10–12 repetições', 'Puxe as alças para trás sem tirar o peito do apoio.', 'chest-supported-row'],
+      ['Puxada frontal com pegada confortável', '10–12 repetições', 'Traga a barra à frente até o peito; nunca puxe atrás da nuca.', 'lat-pulldown'],
+      ['Desenvolvimento na máquina', '10–12 repetições', 'Empurre as alças para cima só até onde não houver desconforto.', 'shoulder-press'],
+      ['Rosca bíceps na máquina ou halteres', '10–12 repetições', 'Dobre os cotovelos sem balançar o corpo; volte devagar.', 'biceps-curl'],
+      ['Tríceps na polia', '10–12 repetições', 'Estenda os cotovelos para baixo mantendo-os perto do corpo.', 'triceps-pushdown'],
     ],
   },
   5: {
     title: 'Inferiores B',
     kind: 'musculacao',
     exercises: [
-      ['Leg press', '10–12 repetições', 'Use carga leve e amplitude confortável.', 'legs'],
-      ['Cadeira flexora', '10–12 repetições', 'Faça o movimento controlado.', 'legs'],
-      ['Cadeira extensora', '10–12 repetições', 'Sem chutar ou acelerar a repetição.', 'legs'],
-      ['Panturrilha na máquina', '12–15 repetições', 'Evite quicar no final do movimento.', 'legs'],
+      ['Leg press', '10–12 repetições', 'Use carga leve; empurre sem travar os joelhos e mantenha o quadril apoiado.', 'leg-press'],
+      ['Cadeira flexora', '10–12 repetições', 'Dobre os joelhos contra o apoio e volte devagar, sem soltar o peso.', 'leg-curl'],
+      ['Cadeira extensora', '10–12 repetições', 'Estenda os joelhos com controle, sem chutar ou acelerar.', 'leg-extension'],
+      ['Panturrilha na máquina', '12–15 repetições', 'Suba e desça os calcanhares com controle, sem quicar.', 'calf-raise'],
     ],
   },
 };
@@ -180,30 +180,125 @@ function renderWeek(today) {
   }
 }
 
-function demoSvg(kind) {
-  const equipment = kind === 'legs'
-    ? '<path class="demo-equipment" d="M17 65h15l8-24m-8 24 8 6m-2-29h14m-8-4v8"/>'
-    : '<path class="demo-equipment" d="M14 68h61M62 65V29h9v39M10 28h68M17 23v10m54-10v10"/>'
-  ;
-  let arms = '<path class="demo-person" d="M42 41 29 51l-6-10m19 0 14 10 5-10"/>';
-  let arrow = '<path class="demo-arrow" d="M19 48v-9l-5 5m5-5 5 5M61 48v-9l-5 5m5-5 5 5"/>';
-  if (kind === 'pull') {
-    arms = '<path class="demo-person" d="M42 41 30 29l2 14m10-2 12-12-2 14"/>';
-    arrow = '<path class="demo-arrow" d="m25 28 8 8m25-8-8 8"/>';
-  } else if (kind === 'push') {
-    arms = '<path class="demo-person" d="M42 41 29 36l-9-1m22 6 13-5 9-1"/>';
-    arrow = '<path class="demo-arrow" d="m22 35-8 0 4-5m-4 5 4 5m46-5 8 0-4-5m4 5-4 5"/>';
-  } else if (kind === 'arms') {
-    arms = '<path class="demo-person" d="M42 41 29 49l5-13m8 5 13 8-5-13"/>';
-    arrow = '<path class="demo-arrow" d="m34 44-1-8 5 4m-5-4 5-1m12 9 1-8-5 4m5-4-5-1"/>';
-  } else if (kind === 'legs') {
-    arms = '<path class="demo-person" d="M42 41 29 47l-4-6m17 0 14 6 4-6"/>';
-    arrow = '<path class="demo-arrow" d="M48 51v11l-4-4m4 4 4-4"/>';
-  }
-  return `<svg class="exercise-demo" viewBox="0 0 88 78" role="img" aria-label="Ilustração esquemática: ${kind === 'pull' ? 'puxar' : kind === 'push' ? 'empurrar' : kind === 'legs' ? 'movimento de pernas' : 'movimento dos braços'}">
-    ${equipment}<circle class="demo-head" cx="42" cy="29" r="6"/>
-    <path class="demo-person" d="M42 36v20m0-14-8 14m8-14 8 14m-8 0-8 14m8-14 8 14"/>
-    ${arms}${arrow}
+const exerciseDemos = {
+  'machine-press': {
+    label: 'Supino na máquina',
+    equipment: '<path class="demo-equipment" d="M43 112h146M91 104V74h10v30m0-23h32m35 23V49h10v55M57 47h112M60 42v10m104-10v10m-43 13h20"/>',
+    body: '<circle cx="104" cy="37" r="9"/><path d="M104 47v35m0 0 17 8v14m-17-22-12 9v13"/>',
+    start: '<path d="m101 54 12 5 17 1"/>',
+    end: '<path d="m101 54 15 0 22 0"/>',
+    arrow: 'M117 66h24',
+  },
+  'lat-pulldown': {
+    label: 'Puxada frontal na polia',
+    equipment: '<path class="demo-equipment" d="M48 112h144M72 104V68h11v36m76 0V25h11v79M60 23h106m-92 0v7m78-7v7M113 25v10m-30 0h60"/>',
+    body: '<circle cx="112" cy="53" r="9"/><path d="M112 63v24m0 0-12 17m12-17 14 17"/>',
+    start: '<path d="m104 68-10-25 2-27m24 52 10-25-2-27"/>',
+    end: '<path d="m104 68-13-7-8-1m29 8 13-7 8-1"/>',
+    arrow: 'M96 27v25',
+  },
+  'seated-row': {
+    label: 'Remada sentada na máquina',
+    equipment: '<path class="demo-equipment" d="M44 112h150M64 104V74h12v30m86-60v60m-34-1v-5m-16-5h36m-38-4h39m-70 2h24m-30-3h30"/>',
+    body: '<circle cx="112" cy="52" r="9"/><path d="M112 62v23m0 0 18 5v13m-18-18-15 8v10"/>',
+    start: '<path d="m104 67-10 5-17-2m35-3 10 5 17-2"/>',
+    end: '<path d="m104 67-14 4 3 10m35-14 14 4-3 10"/>',
+    arrow: 'M77 67h26',
+  },
+  'lateral-raise': {
+    label: 'Elevação lateral com halteres',
+    equipment: '<path class="demo-equipment" d="M48 113h128"/>',
+    body: '<circle cx="112" cy="32" r="9"/><path d="M112 42v36m0 0-13 27m13-27 14 27"/>',
+    start: '<path d="m104 49-9 17-1 18m26-35 9 17 1 18"/>',
+    end: '<path d="m104 49-19 1-22-1m42 0 19 1 22-1M60 46v8m5-8v8m74-8v8m5-8v8"/>',
+    arrow: 'M69 77 91 56',
+  },
+  'biceps-curl': {
+    label: 'Rosca bíceps',
+    equipment: '<path class="demo-equipment" d="M48 113h128"/>',
+    body: '<circle cx="112" cy="32" r="9"/><path d="M112 42v36m0 0-13 27m13-27 14 27"/>',
+    start: '<path d="m104 49-12 15 1 25m26-40 12 15-1 25"/>',
+    end: '<path d="m104 49-12 15 9-20m17 5 12 15-9-20M89 39h5m29 0h5"/>',
+    arrow: 'M95 81V57',
+  },
+  'triceps-pushdown': {
+    label: 'Tríceps na polia',
+    equipment: '<path class="demo-equipment" d="M61 112h113M149 107V23h10m-44 0h48m-31 0v9m-19 0h38"/>',
+    body: '<circle cx="105" cy="44" r="9"/><path d="M105 54v37m0 0-13 15m13-15 14 15"/>',
+    start: '<path d="m97 61-12 8 3 15m25-23 12 8-3 15"/>',
+    end: '<path d="m97 61-4 17 1 17m11-34 4 17-1 17"/>',
+    arrow: 'M126 73v23',
+  },
+  'leg-press': {
+    label: 'Leg press',
+    equipment: '<path class="demo-equipment" d="M42 112h150m15-77-37 77m28-81 17 7m-50 74-8-20m-51-1h43m-47-5h47"/>',
+    body: '<circle cx="76" cy="61" r="9"/><path d="M85 65 104 79m0 0 19 4"/>',
+    start: '<path d="m101 76 18 2 16-21 25-13m-29 13 8-7"/>',
+    end: '<path d="m101 76 22 5 26-21 26-18m-26 18 7-8"/>',
+    arrow: 'M151 64l20-13',
+  },
+  'leg-extension': {
+    label: 'Cadeira extensora',
+    equipment: '<path class="demo-equipment" d="M51 112h133m-90-8V72h12v32m-10-29h42m-5-3v7m23 24V91h10v13m-10-9h-12"/>',
+    body: '<circle cx="99" cy="48" r="9"/><path d="M99 58v29m0 0 18 5v12m-18-17-14 8v9"/>',
+    start: '<path d="m99 66 19 5 2 18 13 5"/>',
+    end: '<path d="m99 66 19 5 18-3 17 1"/>',
+    arrow: 'M126 88l21-4',
+  },
+  'leg-curl': {
+    label: 'Mesa ou cadeira flexora',
+    equipment: '<path class="demo-equipment" d="M44 112h153m-10-8V64h10v40m-23-44v48m-80-48h93m-95-4v9"/>',
+    body: '<circle cx="75" cy="55" r="9"/><path d="M84 60h48m-48 0 8 14m40-14 9 14"/>',
+    start: '<path d="m132 60 18 8 8 20"/>',
+    end: '<path d="m132 60 18 8 3-19"/>',
+    arrow: 'M160 79l-3-20',
+  },
+  'calf-raise': {
+    label: 'Panturrilha na máquina',
+    equipment: '<path class="demo-equipment" d="M51 112h132m-25-4V29h11v79m-58 0V38h10v70m-17-74h73m-69-5v10m64-10v10m-48 31h48"/>',
+    body: '<circle cx="105" cy="43" r="9"/><path d="M105 53v29m0 0-10 24m10-24 13 24"/>',
+    start: '<path d="m95 106 11 2m12-2 12 2"/>',
+    end: '<path d="m95 106 11-7m12 7 12-7"/>',
+    arrow: 'M138 107v-16',
+  },
+  'incline-press': {
+    label: 'Supino inclinado na máquina',
+    equipment: '<path class="demo-equipment" d="M48 112h145m-115-9 35-36 11 8-28 37m55 0V46h10v66M81 63h82m-78-5v10m74-10v10"/>',
+    body: '<circle cx="103" cy="46" r="9"/><path d="m109 54 15 18m0 0 8 31m-8-31 20 25"/>',
+    start: '<path d="m111 58-17 3-12-4m34 15 15-7 15-8"/>',
+    end: '<path d="m111 58 13 5 17-7m-17 7 13 8 15-8"/>',
+    arrow: 'M92 57l23 5',
+  },
+  'chest-supported-row': {
+    label: 'Remada com apoio no peito',
+    equipment: '<path class="demo-equipment" d="M43 112h154m-11-3-20-42 9-5 26 47m-98-47h67m-84-5v10m78-10v10m-49 43v-7"/>',
+    body: '<circle cx="85" cy="45" r="9"/><path d="m93 51 24 12 18 7m-37-4 7 37m30-30 7 30"/>',
+    start: '<path d="m101 62-4 16 11 9m18-17 6 17 13 2"/>',
+    end: '<path d="m101 62-12 11 11 9m30-6 7 15 14 2"/>',
+    arrow: 'M146 91l-13-13',
+  },
+  'shoulder-press': {
+    label: 'Desenvolvimento na máquina',
+    equipment: '<path class="demo-equipment" d="M49 112h145m-32-7V33h10v72m-85 0V69h11v36m-5-65h84m-80-5v9m72-9v9"/>',
+    body: '<circle cx="108" cy="43" r="9"/><path d="M108 53v31m0 0 18 6v11m-18-17-14 8v9"/>',
+    start: '<path d="m100 60-13 5 2 17m27-22 13 5-2 17"/>',
+    end: '<path d="m100 60-10-18 1-15m17 33 10-18-1-15"/>',
+    arrow: 'M127 73l-1-34',
+  },
+};
+
+function demoSvg(id) {
+  const demo = exerciseDemos[id];
+  return `<svg class="exercise-demo" viewBox="0 0 240 140" role="img" aria-label="${demo.label}: animação esquemática do início e do movimento">
+    <defs><marker id="arrowhead-${id}" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7z" fill="#bd865b"/></marker></defs>
+    <path class="demo-ground" d="M37 114h166"/>
+    ${demo.equipment}
+    <g class="demo-person">${demo.body}</g>
+    <g class="demo-pose demo-pose-start">${demo.start}</g>
+    <g class="demo-pose demo-pose-end">${demo.end}</g>
+    <path class="demo-arrow" d="${demo.arrow}" marker-end="url(#arrowhead-${id})"/>
+    <text class="demo-label demo-label-start" x="40" y="132">INÍCIO</text>
+    <text class="demo-label demo-label-end" x="200" y="132">MOVIMENTO</text>
   </svg>`;
 }
 
@@ -250,16 +345,16 @@ function renderSelectedDay(today) {
       <div class="walk-copy"><h3>Caminhada leve</h3><p class="walk-duration">${workout.duration}</p><p>${workout.description}</p></div>
     </div>`;
   } else {
-    const exerciseCards = workout.exercises.map(([name, reps, cue, kind]) => `
+    const exerciseCards = workout.exercises.map(([name, reps, cue, demo]) => `
       <article class="exercise-card">
-        <div class="demo-frame">${demoSvg(kind)}</div>
+        <div class="demo-frame">${demoSvg(demo)}</div>
         <div class="exercise-info">
           <h4 class="exercise-name">${name}</h4>
           <p class="exercise-prescription">2 séries × ${reps}</p>
           <p class="exercise-cue">${cue}</p>
         </div>
       </article>`).join('');
-    body = `<div class="workout-note"><strong>Antes de começar:</strong> 5–8 min de bicicleta ou caminhada leve. Descanse 60–90 s entre as séries e escolha carga leve. Ilustrações esquemáticas: peça ao professor para demonstrar e ajustar os aparelhos.</div>
+    body = `<div class="workout-note"><strong>Antes de começar:</strong> 5–8 min de bicicleta ou caminhada leve. Descanse 60–90 s entre as séries e escolha carga leve. As animações mostram posições simplificadas; peça ao professor para ajustar o aparelho e conferir sua postura.</div>
       <div class="exercise-grid">${exerciseCards}</div>`;
   }
 
