@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f6f1">
-    <meta name="description" content="Plano de treino leve de 12 semanas, com orientações de segurança e acompanhamento local.">
+    <meta name="description" content="Seu treino semanal, com plano de 12 semanas e acompanhamento local.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="manifest" href="bianca.webmanifest">
     <title>Treino da Bianca</title>
     <link rel="stylesheet" href="styles.css?v=4">
-    <link rel="stylesheet" href="bianca.css?v=1">
+    <link rel="stylesheet" href="bianca.css?v=2">
   </head>
-  <body>
+  <body data-page="daily">
     <div class="app-screen">
       <header class="topbar">
         <a class="brand" href="bianca.html" aria-label="Treino da Bianca">
@@ -27,290 +27,74 @@
       <main class="page-content bianca-content">
         <section class="welcome-row bianca-welcome">
           <div>
-            <p class="eyebrow">PLANO DE 12 SEMANAS · NÍVEL INICIANTE</p>
+            <p class="eyebrow">PLANO DE 12 SEMANAS</p>
             <h1>Treino leve,<br><span>no seu ritmo.</span></h1>
-            <p class="welcome-copy">Musculação e cardio para ganhar resistência sem forçar a coluna.</p>
-          </div>
-          <aside class="plan-badge"><strong>3 fases</strong><span>4 semanas cada</span></aside>
-        </section>
-
-        <section class="medical-notice" aria-labelledby="medical-heading">
-          <span class="notice-symbol" aria-hidden="true">!</span>
-          <div>
-            <p class="eyebrow">ANTES DO PRIMEIRO TREINO</p>
-            <h2 id="medical-heading">Peça liberação profissional.</h2>
-            <p>Mostre este plano ao médico ou fisioterapeuta, principalmente se houver dor forte agora ou dor, formigamento ou dormência descendo para a perna ou o braço. Em crise, comece somente com caminhadas curtas e leves; retome a musculação quando a dor estiver controlada. Peça ao professor para ajustar as máquinas e conferir a técnica.</p>
-            <p>Plano educativo para iniciantes, considerando hérnia lombar. Não substitui avaliação individual. Para hérnia cervical, siga também as adaptações abaixo.</p>
+            <p class="welcome-copy">Um dia de cada vez, com calma e sem forçar a coluna.</p>
           </div>
         </section>
 
         <section class="plan-controls" aria-labelledby="plan-week-heading">
           <div>
             <p class="eyebrow">SEU PLANO</p>
-            <h2 id="plan-week-heading">Semana <span id="selected-week-label">1</span> de 12</h2>
-            <p id="phase-label" class="phase-label">Fase 1 · Adaptação</p>
+            <h2 id="plan-week-heading">Semana <span id="selected-week-label">1</span> de 12 <span class="week-phase-separator">·</span> <span id="phase-label" class="phase-inline">Fase 1 (Adaptação)</span></h2>
           </div>
-          <label class="week-select-label" for="plan-week">Consultar semana
-            <select id="plan-week" aria-label="Semana do plano"></select>
-          </label>
+          <div class="week-navigation" aria-label="Trocar semana do plano">
+            <button id="previous-plan-week" class="icon-button" type="button" aria-label="Semana anterior">←</button>
+            <label class="week-select-label" for="plan-week">Semana
+              <select id="plan-week" aria-label="Semana do plano"></select>
+            </label>
+            <button id="next-plan-week" class="icon-button" type="button" aria-label="Próxima semana">→</button>
+          </div>
         </section>
 
         <section class="progress-summary" aria-label="Resumo de progresso">
           <article><span>Treinos feitos</span><strong id="total-done">0</strong></article>
-          <article><span>Faltas registradas</span><strong id="total-missed">0</strong></article>
-          <article><span>Semana consultada</span><strong id="week-summary">1 / 12</strong></article>
+          <article><span>Faltas</span><strong id="total-missed">0</strong></article>
         </section>
 
-        <section class="content-section" aria-labelledby="schedule-heading">
+        <section id="today-workout" class="content-section today-section" aria-labelledby="today-heading" aria-live="polite">
           <div class="section-heading">
-            <div><p class="eyebrow">ROTINA SEMANAL</p><h2 id="schedule-heading">Alternância A/B</h2></div>
+            <div><p class="eyebrow">HOJE</p><h2 id="today-heading">Treino de hoje</h2></div>
           </div>
-          <p class="section-intro">Semanas ímpares: A · B · A. Semanas pares: B · A · B. Cada treino aparece três vezes a cada duas semanas. Marque o que fez ou registre uma falta; não tente compensar treinos perdidos.</p>
-          <div id="weekly-schedule" class="weekly-schedule"></div>
-          <p class="fine-print">Domingo é descanso total. A ficha registra o acompanhamento por semana do plano; se precisar repetir uma fase, continue usando a semana correspondente.</p>
+          <div id="today-content"></div>
         </section>
 
-        <section class="content-section" aria-labelledby="rules-heading">
-          <div class="section-heading"><div><p class="eyebrow">ANTES DE TUDO</p><h2 id="rules-heading">Oito regras de ouro</h2></div></div>
-          <div class="guidance-grid rules-grid">
-            <article class="info-card"><h3>1. Coluna neutra</h3><p>Mantenha as curvas naturais, sem arredondar nem arquear demais. Deixe o abdômen levemente firme.</p></article>
-            <article class="info-card"><h3>2. Não prenda o ar</h3><p>Solte o ar no esforço e inspire na volta. Prender a respiração aumenta a pressão no tronco e a pressão arterial.</p></article>
-            <article class="info-card"><h3>3. Devagar e sem tranco</h3><p>Cerca de 2 s para subir e 2–3 s para descer. Não balance o corpo para ajudar a levantar o peso.</p></article>
-            <article class="info-card"><h3>4. Carga leve</h3><p>Termine cada série sentindo que ainda faria 2–5 repetições, conforme a fase. Não é necessário treinar até a falha.</p></article>
-            <article class="info-card"><h3>5. Máquinas com encosto primeiro</h3><p>Elas guiam o movimento e apoiam a coluna enquanto você aprende. Use pesos livres depois, com orientação.</p></article>
-            <article class="info-card"><h3>6. Lados iguais</h3><p>Em exercícios de um lado só, comece pelo mais fraco e faça o mesmo número de repetições nos dois lados.</p></article>
-            <article class="info-card"><h3>7. Cuidado com os pesos</h3><p>Para pegar ou guardar, dobre joelhos e quadril, mantenha o peso perto do corpo e não gire o tronco com carga.</p></article>
-            <article class="info-card"><h3>8. Constância vence intensidade</h3><p>Treinar com calma e regularidade rende mais do que treinar pesado de vez em quando. O melhor treino é o que você consegue manter.</p></article>
-          </div>
-          <div class="section-heading pain-heading"><div><p class="eyebrow">COMO SABER SE ESTÁ INDO BEM</p><h3>Semáforo da dor</h3></div></div>
-          <p class="section-intro">Dê uma nota de 0 a 10 para a dor na coluna antes do treino, logo depois e na manhã seguinte. Compare com o seu normal.</p>
-          <div class="pain-grid">
-            <article class="pain-card pain-green"><strong>VERDE</strong><p>Nenhuma piora ou desconforto leve (até 2–3/10) que passa logo.</p><span>Siga em frente e evolua conforme o plano.</span></article>
-            <article class="pain-card pain-yellow"><strong>AMARELO</strong><p>A dor aumenta um pouco, mas volta ao normal em até 2 h e no dia seguinte você está como antes.</p><span>Mantenha carga e volume. Não aumente até voltar ao verde.</span></article>
-            <article class="pain-card pain-red"><strong>VERMELHO</strong><p>Dor forte (5/10 ou mais), dor descendo para perna/braço, formigamento ou dor que não volta ao normal em 24 h.</p><span>Pare o exercício causador. Na próxima vez, reduza carga/amplitude ou troque. Se repetir, fale com profissional.</span></article>
-          </div>
-          <div class="info-card pain-note"><h3>Se a dor se espalhar</h3><p>Se durante um exercício a dor se espalhar para nádega, perna ou braço, pare aquele movimento. Se ficar concentrada nas costas ou diminuir, costuma ser um bom sinal. Músculos doloridos 1–2 dias depois são comuns no começo; diferem de dor na coluna em pontada, choque ou que irradia.</p></div>
-        </section>
-
-        <section class="content-section" aria-labelledby="phases-heading">
+        <section class="content-section pain-entry-section" aria-labelledby="pain-entry-heading">
           <div class="section-heading">
-            <div><p class="eyebrow">PROGRESSÃO GRADUAL</p><h2 id="phases-heading">As três fases</h2></div>
+            <div><p class="eyebrow">ACOMPANHAMENTO</p><h2 id="pain-entry-heading">Registro rápido de dor</h2></div>
           </div>
-          <div class="table-wrap">
-            <table class="plan-table phase-table">
-              <thead><tr><th>Orientação</th><th>Fase 1<br>Semanas 1–4</th><th>Fase 2<br>Semanas 5–8</th><th>Fase 3<br>Semanas 9–12</th></tr></thead>
-              <tbody>
-                <tr><th>Musculação</th><td>2 séries × 12–15</td><td>3 séries × 12–15</td><td>3 séries × 15–20</td></tr>
-                <tr><th>Descanso</th><td>Séries normais; 60–90 s</td><td>Duplas; 30–45 s para trocar</td><td>Duplas; cerca de 30 s para trocar</td></tr>
-                <tr><th>Esforço (0–10)</th><td>5; sobram 4–5 repetições</td><td>6; sobram 3–4</td><td>6–7; sobram 2–3</td></tr>
-                <tr><th>Core McGill</th><td>4–3–2; segure 5–8 s</td><td>6–4–2; segure 10 s</td><td>6–4–2; 10 s; versão mais difícil</td></tr>
-                <tr><th>Cardio após musculação</th><td>10–15 min; esforço 4–5</td><td>10–15 min; esforço 5–6</td><td>10–15 min; esforço 5–6</td></tr>
-                <tr><th>Terça e sábado</th><td>15–20 min; esforço 4–5</td><td>25–30 min; esforço 5–6</td><td>40–45 min; esforço 5–6</td></tr>
-                <tr><th>Caminhada de quinta</th><td>20 min; esforço 3–4</td><td>20–30 min; esforço 4–5</td><td>30 min; esforço 5</td></tr>
-                <tr><th>Cardio semanal aproximado</th><td>80–105 min</td><td>100–135 min</td><td>140–165 min</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="guidance-grid">
-            <article class="info-card"><h3>Quando avançar</h3><p>Só passe de fase se as duas últimas semanas estiverem verdes no semáforo da dor. Caso contrário, permaneça mais 1–2 semanas na fase atual. Ao passar de 2 para 3 séries, mantenha a carga.</p></article>
-            <article class="info-card"><h3>Como aumentar a carga</h3><p>Se completar todas as séries no máximo de repetições, com boa técnica e sem dor, em dois treinos seguidos, aumente o menor degrau possível (uma placa ou cerca de 5%) e volte ao mínimo de repetições.</p></article>
-            <article class="info-card"><h3>Duplas e cardio</h3><p>Nas fases 2 e 3, alterne uma série de cada exercício da dupla; descanse 1–2 min ao terminar. Se a academia estiver cheia, faça séries normais com 60 s de descanso. Aumente o cardio no máximo cerca de 10% por semana.</p></article>
-            <article class="info-card"><h3>Dia ruim ou semana 12</h3><p>Em um dia ruim, troque a musculação por caminhada leve e os três exercícios de McGill; se estiver cansada, pule o cardio de sábado. Depois da semana 12, reavalie com o professor ou fisioterapeuta antes de incluir exercícios novos, um de cada vez.</p></article>
-          </div>
-        </section>
-
-        <section class="content-section" aria-labelledby="warmup-heading">
-          <div class="section-heading"><div><p class="eyebrow">ANTES DA MUSCULAÇÃO</p><h2 id="warmup-heading">Aquecimento e core</h2></div></div>
-          <h3 class="subheading">Aquecimento · 8 a 10 minutos</h3>
-          <div class="warmup-grid">
-            <article><strong>Esteira ou bike horizontal · 5 min</strong><p>Ritmo leve, esforço 3–4 de 10.</p></article>
-            <article><strong>Gato-camelo · 6–8 vezes</strong><p>Em quatro apoios, arredonde as costas devagar e depois afunde levemente. Movimento pequeno e sem dor; não force o alongamento.</p></article>
-            <article><strong>Inclinação pélvica · 10 vezes</strong><p>Deitada de barriga para cima, joelhos dobrados; encoste a lombar no chão encaixando o quadril e solte devagar.</p></article>
-            <article><strong>Círculos com os ombros · 10 + 10</strong><p>Em pé, círculos lentos para trás e para a frente, com o pescoço relaxado e parado.</p></article>
-          </div>
-          <div class="section-heading core-heading"><div><p class="eyebrow">8 A 14 MINUTOS</p><h3>Os três de McGill</h3></div></div>
-          <p class="section-intro">Faça em todo treino de musculação e também na terça. O objetivo é estabilizar a coluna sem dobrá-la nem torcê-la. Não segure a respiração.</p>
-          <div class="core-grid">
-            <article class="info-card"><h3>1. Curl-up modificado</h3><p>Deitada de costas, uma perna dobrada e outra esticada. Mãos, palmas para baixo, sob a lombar para manter a curva natural. Tire cabeça e ombros poucos centímetros como um bloco, sem dobrar o pescoço. Troque a perna dobrada na metade. <strong>Hérnia cervical:</strong> substitua pelo dead bug.</p></article>
-            <article class="info-card"><h3>2. Prancha lateral com joelhos dobrados</h3><p>Deitada de lado, antebraço apoiado e cotovelo sob o ombro. Joelhos dobrados; eleve o quadril até alinhar cabeça e joelhos, segure e desça. Repita do outro lado. Na fase 3, pernas estendidas somente se estiver no verde.</p></article>
-            <article class="info-card"><h3>3. Perdigueiro (bird-dog)</h3><p>Em quatro apoios, mãos sob os ombros e joelhos sob o quadril. Estenda braço e perna opostos à altura do tronco sem girar o quadril ou arquear a lombar. Segure, volte e alterne. Imagine um copo d'água sobre a lombar.</p></article>
-          </div>
-          <div class="table-wrap">
-            <table class="plan-table">
-              <thead><tr><th></th><th>Fase 1</th><th>Fase 2</th><th>Fase 3</th></tr></thead>
-              <tbody>
-                <tr><th>Repetições em pirâmide</th><td>4 → 3 → 2</td><td>6 → 4 → 2</td><td>6 → 4 → 2</td></tr>
-                <tr><th>Tempo por repetição</th><td>5–8 s</td><td>10 s</td><td>10 s</td></tr>
-                <tr><th>Descanso entre blocos</th><td>20–30 s</td><td>20 s</td><td>20 s</td></tr>
-                <tr><th>Prancha lateral</th><td>Joelhos dobrados</td><td>Joelhos dobrados</td><td>Pernas esticadas se estiver no verde</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="fine-print">Exemplo da fase 2: 6 repetições segurando 10 s, descanso de 20 s, depois 4 e 2 repetições. Na prancha lateral e no perdigueiro, a conta vale para cada lado. Não segure por mais de 10 s; evolua para uma versão mais difícil ou mais repetições. Respire normalmente.</p>
-        </section>
-
-        <section class="content-section" aria-labelledby="workouts-heading">
-          <div class="section-heading"><div><p class="eyebrow">MUSCULAÇÃO · CORPO INTEIRO</p><h2 id="workouts-heading">Treinos A e B</h2></div></div>
-          <p class="section-intro">Cada dia de musculação dura cerca de 60–75 min, contando aquecimento, core, musculação, cardio e volta à calma. Faça aquecimento e core antes. Nas fases 2 e 3, alterne as duplas indicadas; no treino A, o exercício 7 fica sozinho. Termine cada série com as repetições de reserva mostradas na fase. As animações são esquemáticas; abra a busca de imagens/GIFs e peça ao professor para conferir a execução.</p>
-          <div id="workout-a" class="bianca-workout"></div>
-          <div id="workout-b" class="bianca-workout"></div>
-        </section>
-
-        <section class="content-section" aria-labelledby="cardio-heading">
-          <div class="section-heading"><div><p class="eyebrow">CONDICIONAMENTO</p><h2 id="cardio-heading">Cardio sem impacto</h2></div></div>
-          <p class="section-intro">A recomendação citada no plano é acumular 150–300 minutos semanais de atividade moderada, alcançados gradualmente com opções de baixo impacto.</p>
-          <div class="table-wrap">
-            <table class="plan-table">
-              <thead><tr><th>Atividade</th><th>Por que é uma opção</th><th>Cuidados</th></tr></thead>
-              <tbody>
-                <tr><th>Caminhada (esteira ou rua)</th><td>Baixo impacto, fácil de dosar e boa para começar.</td><td>Esteira plana ou inclinação leve (até 3%); não se pendure no apoio.</td></tr>
-                <tr><th>Elíptico</th><td>Trabalha o corpo sem impacto.</td><td>Tronco reto, passadas suaves e sem curvar as costas.</td></tr>
-                <tr><th>Bike horizontal reclinada</th><td>O encosto apoia a coluna; opção para dias com mais dor.</td><td>Ajuste o banco para o joelho ficar quase esticado quando o pedal estiver embaixo.</td></tr>
-                <tr><th>Bike vertical</th><td>Opção se ficar sentada não incomodar.</td><td>Guidão alto; troque de aparelho se a dor aumentar.</td></tr>
-                <tr><th>Natação e hidroginástica</th><td>A água sustenta o corpo e reduz a carga sobre a coluna.</td><td>Prefira nado de costas ou peito com a cabeça submersa a cada braçada; crawl envolve mais rotação do tronco.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="warning-card"><strong>Evite no início:</strong> corrida, pular corda, saltos, aulas de alto impacto, remo ergômetro e spinning intenso com o tronco curvado por muito tempo.</div>
-          <div class="effort-card">
-            <h3>Ritmo: escala de esforço de 0 a 10</h3>
-            <p><strong>0–1 · repouso</strong> <span>2–3 · leve, conversa e canta</span> <span>4–6 · moderado, conversa com esforço mas não canta</span> <span>7–8 · vigoroso, mal consegue falar</span> <span>9–10 · máximo</span></p>
-            <p><strong>Zona deste plano: 4 a 6.</strong> Fase 1: esforço 4–5, conversa fácil. Fases 2 e 3: 5–6, conversa mas não canta. Evite ritmo vigoroso. Se usar remédios para pressão ou coração (por exemplo, betabloqueadores), guie-se pela escala de esforço, não pelos batimentos.</p>
-          </div>
-          <details class="optional-details">
-            <summary>Faixa cardíaca opcional do plano</summary>
-            <p>Estimativa de frequência cardíaca máxima: 220 menos a idade. A faixa moderada apresentada é 50–70% desse valor; a escala de esforço é preferível se medicamentos alterarem os batimentos.</p>
-            <div class="table-wrap">
-              <table class="plan-table heart-rate-table">
-                <thead><tr><th>Idade</th><th>20</th><th>25</th><th>30</th><th>35</th><th>40</th><th>45</th><th>50</th><th>55</th><th>60</th></tr></thead>
-                <tbody><tr><th>Faixa moderada (bpm)</th><td>100–140</td><td>98–137</td><td>95–133</td><td>93–130</td><td>90–126</td><td>88–122</td><td>85–119</td><td>83–115</td><td>80–112</td></tr></tbody>
-              </table>
-            </div>
-          </details>
-        </section>
-
-        <section class="content-section" aria-labelledby="avoid-heading">
-          <div class="section-heading"><div><p class="eyebrow">PROTEJA A COLUNA</p><h2 id="avoid-heading">O que evitar e substituições</h2></div></div>
-          <p class="section-intro">Durante as 12 semanas, evite os movimentos abaixo. Depois, alguns só podem voltar com liberação e orientação, um de cada vez.</p>
-          <div class="table-wrap">
-            <table class="plan-table">
-              <thead><tr><th>Evite</th><th>Motivo indicado no plano</th><th>Faça no lugar</th></tr></thead>
-              <tbody>
-                <tr><td>Agachamento livre com barra nas costas ou no Smith</td><td>Compressão da coluna de cima para baixo.</td><td>Leg press horizontal curto; sentar e levantar do banco.</td></tr>
-                <tr><td>Levantamento terra e stiff</td><td>Carga e alavanca sobre a lombar.</td><td>Cadeira flexora; ponte de glúteos.</td></tr>
-                <tr><td>Remada curvada sem apoio</td><td>Lombar sustenta o peso inclinada.</td><td>Remada sentada com apoio no peito.</td></tr>
-                <tr><td>Abdominais tradicionais, na máquina ou infra com pernas esticadas</td><td>Dobram ou arqueiam a coluna repetidamente.</td><td>Três de McGill; dead bug.</td></tr>
-                <tr><td>Torções com peso (giro russo, máquina de rotação)</td><td>Rotação com carga estressa os discos.</td><td>Pallof press, para resistir à rotação.</td></tr>
-                <tr><td>Desenvolvimento acima da cabeça e encolhimento de ombros</td><td>Carga sobre a coluna e o pescoço.</td><td>Elevação lateral leve; crucifixo inverso.</td></tr>
-                <tr><td>Puxada atrás da nuca</td><td>Força pescoço e ombros.</td><td>Puxada pela frente.</td></tr>
-                <tr><td>Leg press em amplitude total, tirando o quadril do banco</td><td>A lombar arredonda sob a carga.</td><td>Amplitude curta, lombar apoiada.</td></tr>
-                <tr><td>Coice de glúteo alto no solo ou máquina</td><td>Pode arquear a lombar no fim do movimento.</td><td>Ponte de glúteos; cadeira abdutora.</td></tr>
-                <tr><td>Panturrilha em pé com ombreiras</td><td>Carga nos ombros comprime a coluna.</td><td>Panturrilha sentada.</td></tr>
-                <tr><td>Corrida, saltos, corda e burpee</td><td>Impacto repetido na coluna.</td><td>Caminhada, elíptico, bike ou piscina.</td></tr>
-                <tr><td>Alongar tocando os pés com pernas esticadas</td><td>Dobra a coluna e pode irritar o nervo ciático.</td><td>Alongamentos leves da volta à calma.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="encouragement-note"><strong>Boa notícia:</strong> o material destaca que ficar parada tende a piorar o quadro; atividade bem dosada pode ajudar na dor e função. Siga a orientação individual do profissional que acompanha você.</p>
-        </section>
-
-        <section class="content-section" aria-labelledby="adapt-heading">
-          <div class="section-heading"><div><p class="eyebrow">PARA TERMINAR E ADAPTAR</p><h2 id="adapt-heading">Volta à calma e cuidados</h2></div></div>
-          <h3 class="subheading">Alongamentos leves · cerca de 5 minutos</h3>
-          <div class="warmup-grid stretch-grid">
-            <article><strong>Glúteo deitada (“figura 4”) · 20–30 s</strong><p>Deitada, cruze o tornozelo sobre o joelho oposto e puxe devagar a coxa de baixo em direção ao peito, com a lombar apoiada.</p></article>
-            <article><strong>Frente do quadril · 20–30 s</strong><p>Ajoelhada com um pé à frente, leve o quadril à frente com abdômen firme, sem arquear a lombar.</p></article>
-            <article><strong>Frente da coxa · 20–30 s</strong><p>Deitada de lado, segure o tornozelo de cima e leve o calcanhar em direção ao glúteo.</p></article>
-            <article><strong>Peitoral na porta · 20–30 s</strong><p>Antebraço no batente, cotovelo na altura do ombro; dê um pequeno passo à frente.</p></article>
-            <article><strong>Respiração de alívio · 5 ciclos</strong><p>Deitada com as pernas apoiadas numa cadeira (quadril e joelhos a 90°), respire levando o ar para a barriga.</p></article>
-          </div>
-          <p class="warning-card">Evite tentar encostar as mãos nos pés com as pernas esticadas: isso dobra a coluna e pode irritar o nervo.</p>
-          <div class="guidance-grid adaptation-grid">
-            <article class="info-card"><h3>Escoliose</h3><ul><li>Trabalhe os dois lados por igual; comece pelo mais fraco.</li><li>Use o espelho e corrija inclinação ou rotação do tronco com calma.</li><li>Não tente corrigir a curva com exercícios unilaterais por conta própria. Métodos como Schroth são orientados por fisioterapeuta especializado.</li><li>Se uma perna parecer mais curta que a outra (mais de aproximadamente 1,3 cm), pergunte ao médico sobre palmilha de compensação.</li></ul></article>
-            <article class="info-card"><h3>Se a hérnia for cervical</h3><ul><li>Evite desenvolvimento acima da cabeça, encolhimento de ombros, puxada atrás da nuca e abdominal puxando a cabeça.</li><li>Troque o curl-up pelo dead bug; mantenha o pescoço “longo”, olhar à frente e queixo levemente recolhido.</li><li>Elevação lateral e remadas com carga bem leve. Pare se formigar braço ou mão.</li><li>Use bike com guidão alto; na piscina, prefira nado de costas.</li></ul></article>
-            <article class="info-card"><h3>Hábitos do dia a dia</h3><ul><li>Evite ficar sentada mais de 30–45 min; levante e caminhe 2–3 min.</li><li>Para pegar algo do chão, dobre joelhos e quadril, mantenha o objeto perto do corpo e não gire o tronco.</li><li>Manter peso saudável diminui a carga sobre a coluna.</li><li>Se acordar com mais dor, faça a versão leve: caminhada curta e os três de McGill.</li></ul></article>
-          </div>
-        </section>
-
-        <section class="content-section safety-section" aria-labelledby="safety-heading">
-          <div class="section-heading"><div><p class="eyebrow">SEGURANÇA</p><h2 id="safety-heading">Sinais de alerta</h2></div></div>
-          <div class="urgent-card">
-            <h3>Procure pronto-socorro imediatamente ou ligue 192 (SAMU) se houver:</h3>
-            <ul>
-              <li>Perda do controle da urina ou fezes, ou dificuldade para urinar.</li>
-              <li>Dormência na região íntima, virilha ou parte interna das coxas (“região da sela”).</li>
-              <li>Fraqueza piorando nas pernas (pé caindo, tropeços) ou, em hérnia cervical, nos braços ou mãos.</li>
-              <li>Desequilíbrio ou dificuldade para andar que aparece ou piora.</li>
-            </ul>
-            <p>O material alerta que esses sinais podem indicar compressão importante dos nervos e exigem atendimento rápido.</p>
-          </div>
-          <article class="info-card consult-card">
-            <h3>Marque consulta se:</h3>
-            <ul><li>A dor descer para a perna ou braço e piorar com os treinos.</li><li>Aparecer formigamento ou dormência que você não tinha.</li><li>A dor não voltar ao normal em 24–48 horas, ou piorar de uma semana para outra.</li><li>Houver dor forte à noite que não melhora com repouso, febre ou perda de peso sem explicação.</li></ul>
-            <h3>Perguntas para levar à consulta</h3>
-            <ul><li>Em que nível está a hérnia e há compressão de nervo?</li><li>Posso seguir este plano? O que você mudaria?</li><li>Há outros movimentos que devo evitar?</li><li>Qual é o grau da escoliose (ângulo de Cobb)? Vale fazer exercícios específicos com fisioterapeuta?</li><li>Em quanto tempo devo voltar para reavaliar?</li></ul>
-          </article>
-        </section>
-
-        <section class="content-section tracker-section" aria-labelledby="tracker-heading">
-          <div class="section-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2 id="tracker-heading">Ficha da semana</h2></div></div>
-          <p class="section-intro">Registre minutos de cardio, dor antes/depois/no dia seguinte e observações. Dor de 0 a 10. Cores: V (verde), A (amarelo) ou Vm (vermelho).</p>
-          <div class="table-wrap">
-            <table class="plan-table tracker-table">
-              <thead><tr><th>Dia</th><th>Plano</th><th>Cardio (min)</th><th>Dor antes</th><th>Depois</th><th>Dia seguinte</th><th>Cor</th><th>Observações</th></tr></thead>
-              <tbody id="weekly-tracker"></tbody>
-            </table>
-          </div>
-          <div class="tracker-footer">
-            <p>Cardio total registrado: <strong id="cardio-total">0 min</strong></p>
-            <label>Semana verde?
-              <select data-week-field="green"><option value="">Não anotado</option><option value="yes">Sim</option><option value="no">Não</option></select>
+          <p id="pain-day-label" class="section-intro"></p>
+          <div class="pain-entry-card">
+            <label>Dor antes
+              <span><input data-pain-field="before" type="number" min="0" max="10" step="1" inputmode="numeric" aria-label="Dor antes do treino, de zero a dez"> / 10</span>
             </label>
-            <label>Próxima semana
-              <select data-week-field="decision"><option value="">Não decidido</option><option value="advance">Avançar</option><option value="repeat">Manter fase</option><option value="reduce">Reduzir</option></select>
+            <label>Dor depois
+              <span><input data-pain-field="after" type="number" min="0" max="10" step="1" inputmode="numeric" aria-label="Dor depois do treino, de zero a dez"> / 10</span>
             </label>
-            <label>Peso corporal (opcional, kg)
-              <input data-week-field="weight" type="number" min="0" max="500" step="0.1" inputmode="decimal" aria-label="Peso corporal opcional">
+            <label>Dia seguinte
+              <span><input data-pain-field="next" type="number" min="0" max="10" step="1" inputmode="numeric" aria-label="Dor no dia seguinte, de zero a dez"> / 10</span>
             </label>
+            <p id="pain-result" class="pain-result" role="status" aria-live="polite">Preencha as três notas para ver o semáforo.</p>
           </div>
           <p id="bianca-save-status" class="save-status" role="status" aria-live="polite">Progresso salvo neste aparelho.</p>
+          <p id="bianca-storage-error" class="sync-error hidden" role="alert"></p>
         </section>
 
-        <section class="content-section load-section" aria-labelledby="loads-heading">
-          <div class="section-heading"><div><p class="eyebrow">12 SEMANAS</p><h2 id="loads-heading">Registro de cargas</h2></div></div>
-          <p class="section-intro">Anote a carga usada (kg ou número da placa) e o ajuste do banco/encosto. Ponte de glúteos, dead bug e os três de McGill usam o peso do corpo: anote só se mudar as repetições.</p>
-          <div class="table-wrap load-table-wrap"><table class="plan-table load-table"><thead id="load-head"></thead><tbody id="load-body"></tbody></table></div>
+        <section class="guidance-section bianca-reminder" aria-labelledby="reminder-heading">
+          <div class="guidance-icon" aria-hidden="true">✳</div>
+          <div>
+            <p class="eyebrow">LEMBRETE IMPORTANTE</p>
+            <h2 id="reminder-heading">Comece leve. Faça com calma.</h2>
+            <p>Verde: siga o plano; amarelo: mantenha; vermelho: pare e peça orientação.</p>
+          </div>
         </section>
 
-        <details class="content-section references-section">
-          <summary><span class="eyebrow">FONTES CONSULTADAS</span><strong>Referências do material</strong></summary>
-          <p>Este plano reúne recomendações gerais e é educativo; não substitui avaliação individual feita por médico ou fisioterapeuta.</p>
-          <ol>
-            <li>Ministério da Saúde (2021). Guia de Atividade Física para a População Brasileira.</li>
-            <li>Ritti-Dias RM et al. (2021). Atividade física para adultos: Guia de Atividade Física para a População Brasileira. Rev Bras Ativ Fís Saúde 26:e0215.</li>
-            <li>American College of Sports Medicine (2026). Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults (Position Stand).</li>
-            <li>American College of Sports Medicine (2009). Progression Models in Resistance Training for Healthy Adults. Med Sci Sports Exerc. doi:10.1249/MSS.0b013e3181915670.</li>
-            <li>Mass General Brigham Sports Medicine. Rehabilitation Guidelines for Conservative Management of Lumbar Spinal Disc Displacement.</li>
-            <li>Wang Z et al. (2024). Clinical effects and biological mechanisms of exercise on lumbar disc herniation. Frontiers in Physiology 15:1309663.</li>
-            <li>Du S et al. (2025). Clinical efficacy of exercise therapy for lumbar disc herniation: a systematic review and meta-analysis.</li>
-            <li>Harvard Health Publishing. Three moves for better spine health; Scoliosis treatment: can it help as you get older?</li>
-            <li>American Council on Exercise. Low back exercises: Stuart McGill’s Big Three.</li>
-            <li>MUSC Health (2022). The Big Three: exercises to build your core.</li>
-            <li>Hospital for Special Surgery. The best exercise for lower back pain.</li>
-            <li>York and Scarborough Teaching Hospitals (NHS). Pain and exercise (sistema de semáforo).</li>
-            <li>American Heart Association. Target Heart Rates Chart.</li>
-            <li>Mayo Clinic. Exercise intensity: how to measure it.</li>
-            <li>Vitat (2023), com o ortopedista Daniel Oliveira. Quais exercícios quem tem hérnia de disco deve evitar?</li>
-            <li>Tua Saúde (2026). Síndrome da cauda equina: sintomas que exigem atendimento imediato.</li>
-            <li>Polestar Pilates. Fitness Guidelines for Adults with Spinal Disorders.</li>
-          </ol>
-        </details>
-
-        <p id="bianca-storage-error" class="sync-error hidden" role="alert"></p>
+        <a class="guide-link" href="guia.html">Guia completo do plano <span aria-hidden="true">→</span></a>
         <footer class="page-footer">O progresso fica neste navegador e não sincroniza com outros aparelhos. <span>✳</span></footer>
       </main>
     </div>
+    <p class="urgent-inline" role="alert">Perda de controle da urina/fezes, dormência na virilha ou fraqueza que piora nas pernas: pronto-socorro ou 192 (SAMU)</p>
     <script defer src="exercise-demos.js?v=1"></script>
-    <script defer src="bianca-app.js?v=1"></script>
+    <script defer src="bianca-app.js?v=2"></script>
   </body>
 </html>

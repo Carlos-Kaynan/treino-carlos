@@ -1,13 +1,14 @@
-const CACHE_NAME = 'treino-carlos-v6';
+const CACHE_NAME = 'treino-carlos-v7';
 const APP_FILES = [
   './',
   './index.html',
   './bianca.html',
+  './guia.html',
   './bianca.webmanifest',
   './styles.css?v=4',
-  './bianca.css?v=1',
+  './bianca.css?v=2',
   './app.js?v=7',
-  './bianca-app.js?v=1',
+  './bianca-app.js?v=2',
   './exercise-demos.js?v=1',
   './manifest.webmanifest',
   './app-icon.svg',

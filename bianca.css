@@ -159,3 +159,97 @@
   .topbar-right { gap: 9px; }
   .local-storage-note, .page-switch-link { font-size: 9px; }
 }
+
+.bianca-content { padding-bottom: 96px; }
+.bianca-welcome h1 { font-size: clamp(35px, 5vw, 47px); }
+.week-navigation { display: flex; align-items: flex-end; gap: 8px; }
+.week-navigation .week-select-label { min-width: 105px; }
+.week-navigation .icon-button { width: 44px; height: 44px; font-size: 20px; }
+.week-navigation .week-select-label select { min-height: 44px; }
+.plan-controls h2 { font-size: 17px; line-height: 1.5; }
+.phase-inline { color: #806387; font-size: inherit; }
+.week-phase-separator { color: #9da39a; font-weight: 400; }
+.progress-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.progress-summary article { min-height: 58px; }
+.today-section { margin-top: 30px; }
+.today-section > .section-heading { margin-bottom: 12px; }
+.today-section .workout-panel { padding: 20px; }
+.today-section .workout-top { align-items: center; }
+.today-section .workout-top h3 { font-size: 20px; }
+.today-section .workout-actions { flex: 0 0 auto; }
+.today-section .action-button { min-width: 72px; min-height: 44px; font-size: 12px; }
+.today-section .action-button.mark-done:not(.is-active) { border-color: #e2e6df; background: white; color: #687368; }
+.today-section .workout-note { margin-top: 14px; }
+.daily-core { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; padding: 11px 13px; border-radius: 7px; background: #f4f3f5; color: #66586c; font-size: 11px; line-height: 1.55; }
+.daily-core strong { color: #715e78; }
+.bianca-exercise-grid { grid-template-columns: 1fr; }
+.bianca-exercise-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.bianca-exercise-card .exercise-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 10px; padding: 14px; }
+.bianca-exercise-card .exercise-number { grid-column: 2; grid-row: 1 / span 2; align-self: start; color: #806387; font-size: 12px; font-weight: 800; }
+.bianca-exercise-card .exercise-name { grid-column: 1; grid-row: 1; font-size: 13px; }
+.bianca-exercise-card .exercise-prescription { grid-column: 1; grid-row: 2; margin: 0; color: #715e78; font-size: 12px; font-weight: 800; }
+.exercise-tip { grid-column: 1 / -1; margin: 3px 0 0; color: #737b72; font-size: 11px; line-height: 1.45; }
+.exercise-load { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 5px; color: #737b72; font-size: 10px; font-weight: 700; }
+.exercise-load input { width: 110px; min-height: 38px; padding: 7px 9px; border: 1px solid #e1e4dc; border-radius: 6px; background: white; color: var(--ink); font-size: 12px; }
+.exercise-pairs { display: grid; gap: 13px; margin-top: 14px; }
+.pair-group { padding: 10px; border: 1px solid #e8e1eb; border-radius: 9px; background: #faf8fb; }
+.pair-group .bianca-exercise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 0; }
+.pair-label { margin: 0 0 8px; color: #715e78; font-size: 11px; font-weight: 800; }
+.pair-label::before { content: '⇄ '; }
+.pair-label.solo-label::before { content: ''; }
+.pair-group .bianca-exercise-card { background: white; }
+.daily-card .walk-copy { width: 100%; }
+.daily-card .workout-actions { margin-top: 16px; }
+.daily-card .workout-actions .action-button { min-height: 44px; }
+.pain-entry-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px; border: 1px solid #e7e9e2; border-radius: 10px; background: white; }
+.pain-entry-card > label { display: grid; gap: 7px; color: #687368; font-size: 11px; font-weight: 700; }
+.pain-entry-card > label span { display: flex; align-items: center; gap: 6px; }
+.pain-entry-card input { width: 100%; min-width: 0; min-height: 42px; padding: 7px 9px; border: 1px solid #e1e4dc; border-radius: 6px; color: var(--ink); font-size: 15px; }
+.pain-result { grid-column: 1 / -1; margin: 0; padding: 10px 12px; border-radius: 7px; background: #f4f5f1; color: #727a70; font-size: 11px; line-height: 1.5; }
+.pain-result-green { background: #eff5ed; color: #4e6a51; }
+.pain-result-yellow { background: #fbf7e9; color: #816b32; }
+.pain-result-red, .pain-result-invalid { background: #fbefec; color: #884e48; }
+.bianca-reminder { margin-top: 24px; }
+.bianca-reminder p:last-child { margin-bottom: 0; }
+.guide-link { display: flex; align-items: center; justify-content: space-between; min-height: 54px; margin-top: 20px; padding: 0 16px; border: 1px solid #e3e8df; border-radius: 9px; background: white; color: var(--green-dark); font-size: 13px; font-weight: 700; text-decoration: none; }
+.guide-link:hover { border-color: var(--green); background: #f7f9f5; }
+.urgent-inline { position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; margin: 0; padding: 11px max(16px, calc((100% - 1050px) / 2)); border-top: 1px solid #e7c7c2; background: #fbefec; color: #744e49; font-size: 11px; font-weight: 700; line-height: 1.45; text-align: center; box-shadow: 0 -3px 14px #25342e12; }
+.guide-content .bianca-workout { margin-top: 14px; }
+.guide-exercise-grid .bianca-exercise-card { grid-template-columns: 150px minmax(0, 1fr); }
+.guide-exercise-grid .bianca-exercise-card .demo-frame { min-height: 156px; }
+.guide-exercise-grid .bianca-exercise-card .exercise-info { display: block; padding: 14px; }
+.guide-exercise-grid .bianca-exercise-card .exercise-number { display: inline-block; margin-right: 7px; }
+.guide-exercise-grid .bianca-exercise-card .exercise-name { display: inline; }
+.guide-exercise-grid .bianca-exercise-card .exercise-prescription { margin-top: 8px; }
+.guide-exercise-grid .phase-prescriptions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.guide-exercise-grid .exercise-cue { font-size: 11px; }
+.guide-exercise-grid .muscle-focus { margin-top: 7px; }
+.schedule-note { margin-top: 12px; }
+
+@media (max-width: 700px) {
+  .today-section .workout-top { align-items: flex-start; }
+  .today-section .workout-top { flex-direction: column; }
+  .today-section .workout-actions { width: 100%; }
+  .today-section .action-button { flex: 1; }
+  .pair-group .bianca-exercise-grid { grid-template-columns: 1fr; }
+  .guide-exercise-grid .bianca-exercise-card { grid-template-columns: 1fr; }
+  .guide-exercise-grid .bianca-exercise-card .demo-frame { min-height: 180px; }
+  .pain-entry-card { gap: 8px; padding: 12px; }
+  .pain-entry-card > label { font-size: 10px; }
+  .urgent-inline { font-size: 10px; }
+}
+
+@media (max-width: 480px) {
+  .bianca-content { padding-bottom: 105px; }
+  .plan-controls { align-items: stretch; }
+  .week-navigation { justify-content: space-between; width: 100%; }
+  .week-navigation .week-select-label { flex: 1; min-width: 0; }
+  .week-navigation .week-select-label select { width: 100%; }
+  .progress-summary article { align-items: center; flex-direction: row; }
+  .pain-entry-card { grid-template-columns: 1fr; }
+  .pain-entry-card > label { grid-template-columns: 1fr auto; align-items: center; font-size: 11px; }
+  .pain-entry-card > label span { width: 112px; }
+  .pain-entry-card input { min-height: 44px; }
+  .urgent-inline { padding: 9px 14px; font-size: 9px; }
+  .guide-exercise-grid .phase-prescriptions { grid-template-columns: 1fr; }
+}
